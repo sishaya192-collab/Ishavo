@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ISHAVO — Smarter Shopping</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d8b978;--gold2:#f0d99d;--muted:#a8a39a;--line:#383126;--white:#f7f4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-family:Georgia,serif;font-size:25px;letter-spacing:.19em;font-weight:bold}.mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font: bold 17px Georgia;color:var(--gold)}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--white);padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit}button.active,.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;border-color:var(--gold);font-weight:700}
+main{max-width:1120px;margin:auto;padding:28px 5vw 70px}.hero{padding:38px 0 24px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}.hero h1{font:clamp(36px,6vw,62px)/1.04 Georgia,serif;margin:12px 0;color:var(--gold2)}.hero p{color:var(--muted);max-width:580px}.hero-card{border:1px solid var(--line);border-radius:18px;padding:25px;background:radial-gradient(circle at top right,#42341e,#17130e 55%,#111);text-align:center}.hero-card .seal{font:62px Georgia;color:var(--gold);border:1px solid #826b3e;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;margin:0 auto 12px}.searchbar{display:flex;gap:8px;margin:18px 0}.searchbar input,.field input,.field select,.field textarea{width:100%;background:#101010;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--white);font:inherit}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.toolbar select{background:#111;color:var(--white);border:1px solid var(--line);padding:10px;border-radius:9px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.product-art{height:130px;border-radius:11px;background:linear-gradient(140deg,#28231a,#111);display:grid;place-items:center;font-size:48px;margin-bottom:12px}.card h3{margin:5px 0}.muted{color:var(--muted);font-size:13px}.price{font-size:20px;color:var(--gold2);font-weight:700}.tag{display:inline-block;border:1px solid #665333;color:var(--gold);border-radius:20px;padding:3px 8px;font-size:11px;margin:4px 3px 4px 0}.compare-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:13px;border-bottom:1px solid var(--line);align-items:center}.notice{background:#17130e;border:1px solid var(--line);padding:12px;border-radius:10px;color:var(--muted);font-size:13px;margin:16px 0}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.assistant{min-height:120px;background:#111;border:1px solid var(--line);padding:15px;border-radius:12px;margin:14px 0;color:var(--muted);white-space:pre-wrap}footer{border-top:1px solid var(--line);padding:24px 5vw;color:var(--muted);text-align:center;font-size:12px}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero-card{display:none}.compare-row{grid-template-columns:1fr 1fr}.compare-row span:first-child{grid-column:1/-1}.searchbar{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">IS</span> ISHAVO</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-tab="shop">Shop</button><button data-tab="compare">Compare</button><button data-tab="discounts">Discounts</button><button data-tab="assistant">AI Assistant</button><button data-tab="seller">Seller Centre</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="eyebrow">A new standard in commerce</div><h1>Smarter shopping.<br>Better discoveries.</h1><p>Discover products, compare example prices and explore offers in one place. ISHAVO is building a smarter way to shop across stores.</p>
+      <div class="searchbar"><input id="search" placeholder="Search products, e.g. wireless headphones"><button class="primary" onclick="renderProducts()">Search</button></div>
+      <div class="muted">Explore a demo catalogue below. Store listings and prices are illustrative examples.</div>
+    </div>
+    <div class="hero-card"><div class="seal">IS</div><div class="brand" style="justify-content:center">ISHAVO</div><p class="muted">SMARTER SHOPPING. BETTER DISCOVERIES.</p></div>
+  </section>
+
+  <section id="shop" class="section active"><div class="toolbar"><strong>Discover products</strong><select id="currency" onchange="renderProducts()"><option value="NGN">NGN ₦</option><option value="USD">USD $</option><option value="GBP">GBP £</option></select><select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Electronics</option><option>Home</option><option>Fashion</option></select></div><div id="products" class="grid"></div></section>
+
+  <section id="compare" class="section"><h2>Compare prices</h2><p class="muted">Compare sample listings for the same product. Real store integrations will require approved feeds or APIs.</p><div class="card"><label for="compareSelect">Choose a product</label><select id="compareSelect" onchange="renderCompare()" style="width:100%;padding:12px;background:#101010;color:white;border:1px solid var(--line);border-radius:9px"></select><div id="comparison"></div></div></section>
+
+  <section id="discounts" class="section"><h2>Discounts & offers</h2><p class="muted">Only verified discounts should appear here after live price-history data is connected.</p><div id="offers" class="grid"></div></section>
+
+  <section id="assistant" class="section"><h2>ISHAVO AI Shopping Assistant</h2><p class="muted">Tell the demo assistant what you're looking for. This prototype matches your request to its sample catalogue; it is not yet connected to a live AI service.</p><div class="searchbar"><input id="ask" placeholder="I need affordable headphones for studying"><button class="primary" onclick="askAssistant()">Ask ISHAVO</button></div><div id="answer" class="assistant">Hello! Tell me what you want to shop for and I'll suggest a matching demo product.</div></section>
+
+  <section id="seller" class="section"><h2>Seller Centre</h2><p class="muted">Add a temporary demo listing to this page. It is not uploaded to a server and will not be saved permanently.</p><div class="card"><div class="field"><label>Product name</label><input id="sellerName" placeholder="e.g. Studio headphones"></div><div class="field"><label>Price (NGN)</label><input id="sellerPrice" type="number" min="1" placeholder="e.g. 45000"></div><div class="field"><label>Category</label><select id="sellerCategory"><option>Electronics</option><option>Home</option><option>Fashion</option></select></div><button class="primary" onclick="addListing()">Add demo listing</button><div id="sellerMsg" class="muted"></div></div></section>
+
+  <div class="notice"><strong>Prototype notice:</strong> ISHAVO currently uses sample products, sample store names and fixed example exchange rates. It has no live retailer APIs, user accounts, payment processing, permanent seller database or production AI integration yet.</div>
+</main>
+<footer>© 2026 ISHAVO · Smarter shopping. Better discoveries.</footer>
+<script>
+const products=[
+{id:1,name:"AeroSound Wireless Headphones",category:"Electronics",emoji:"🎧",price:68000,stores:[["Demo Market",68000],["Sample Store",72500],["Example Hub",69900]],discount:8},
+{id:2,name:"Nova Smart Watch",category:"Electronics",emoji:"⌚",price:52000,stores:[["Demo Market",52000],["Sample Store",55900],["Example Hub",54500]],discount:0},
+{id:3,name:"Luma Desk Lamp",category:"Home",emoji:"💡",price:18500,stores:[["Demo Market",18500],["Sample Store",21000]],discount:12},
+{id:4,name:"Everyday Travel Backpack",category:"Fashion",emoji:"🎒",price:27000,stores:[["Demo Market",27000],["Sample Store",29500]],discount:5}
+];
+let extras=[];
+const rates={NGN:1,USD:0.00067,GBP:0.00053},symbols={NGN:"₦",USD:"$",GBP:"£"};
+function all(){return products.concat(extras)}
+function money(n){let c=document.getElementById("currency")?.value||"NGN";return symbols[c]+(n*rates[c]).toLocaleString(undefined,{maximumFractionDigits:2})}
+function renderProducts(){let q=(document.getElementById("search").value||"").toLowerCase(),cat=document.getElementById("category").value;let list=all().filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&(cat==="All"||p.category===cat));document.getElementById("products").innerHTML=list.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="muted">Example lowest listed price · ${p.stores?.length||1} sample sources</div></article>`).join("")||'<p class="muted">No matching demo products found.</p>'}
+function renderCompare(){let s=document.getElementById("compareSelect"),p=all().find(x=>x.id==s.value)||all()[0];if(!p)return;document.getElementById("comparison").innerHTML=p.stores.map((x,i)=>`<div class="compare-row"><strong>${x[0]}</strong><span>${money(x[1])}</span><span class="${i===0?'price':'muted'}">${i===0?'Lowest sample price':'Sample listing'}</span></div>`).join("")}
+function initCompare(){document.getElementById("compareSelect").innerHTML=all().map(p=>`<option value="${p.id}">${p.name}</option>`).join("");renderCompare()}
+function renderOffers(){let xs=all().filter(p=>p.discount>0);document.getElementById("offers").innerHTML=xs.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><span class="tag">${p.discount}% sample offer</span><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p class="muted">Illustrative promotion only; not a verified real-world discount.</p></article>`).join("")||'<p class="muted">No demo offers available.</p>'}
+function askAssistant(){let q=document.getElementById("ask").value.toLowerCase();let p=all().find(x=>q.includes("headphone")?x.name.toLowerCase().includes("headphone"):q.includes("watch")?x.name.toLowerCase().includes("watch"):q.includes("lamp")?x.name.toLowerCase().includes("lamp"):q.includes("bag")||q.includes("backpack")?x.name.toLowerCase().includes("backpack"):x.category.toLowerCase().includes("electronics"));document.getElementById("answer").textContent=p?`A demo suggestion: ${p.name} at ${money(p.price)}. Compare the sample listings before choosing. This is catalogue matching, not live AI advice.`:"I couldn't find a close match in this small demo catalogue. Try headphones, watch, lamp or backpack."}
+function addListing(){let n=document.getElementById("sellerName").value.trim(),v=Number(document.getElementById("sellerPrice").value),c=document.getElementById("sellerCategory").value;if(!n||v<=0){document.getElementById("sellerMsg").textContent="Enter a product name and a valid price.";return}extras.push({id:Date.now(),name:n,category:c,emoji:"🛍️",price:v,stores:[["Your demo listing",v]],discount:0});document.getElementById("sellerMsg").textContent="Demo listing added for this browser session only.";renderProducts();initCompare()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+renderProducts();initCompare();renderOffers();
+</script>
+</body></html>
